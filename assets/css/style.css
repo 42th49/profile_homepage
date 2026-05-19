@@ -1,0 +1,361 @@
+/* Custom Styles for Researcher Web Resume */
+
+/* Root Variables */
+:root {
+    --color-primary: #ffffff;
+    --color-primary-dark: #d1d5db;
+    --color-text: #ffffff;
+    --color-text-light: #9ca3af;
+    --color-bg: #000000;
+    --color-bg-dark: #0a0a0a;
+    --color-border: #1f2937;
+    --transition: all 0.3s ease;
+}
+
+/* Smooth scroll behavior */
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: 0.3px;
+    line-height: 1.6;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.5px;
+}
+
+/* Prose styling for article content */
+.prose {
+    color: var(--color-text-light);
+    line-height: 1.75;
+}
+
+.prose p {
+    margin-bottom: 1.25rem;
+}
+
+/* Publication item hover effect */
+.publication-item {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 0.5rem;
+}
+
+.publication-item:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+html.dark .publication-item:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.publication-item a {
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.publication-item a:hover {
+    color: var(--color-primary);
+}
+
+html.dark .publication-item a:hover {
+    color: #60a5fa;
+}
+
+/* Button hover effects */
+button {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button.filter-btn {
+    transition: all 0.3s ease;
+}
+
+button.filter-btn:active {
+    transform: scale(0.98);
+}
+
+/* Navigation link styles */
+nav a {
+    position: relative;
+    transition: color 0.3s ease;
+    color: var(--color-text-light);
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: width 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--color-primary);
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width: 100%;
+}
+
+/* Section spacing and padding */
+section {
+    scroll-margin-top: 4rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Hero section */
+#hero {
+    background-color: var(--color-bg);
+    position: relative;
+}
+
+/* Timeline border colors */
+.border-l-4 {
+    padding-left: 1.5rem;
+    transition: border-color 0.3s ease, padding-left 0.3s ease;
+}
+
+.border-l-4:hover {
+    padding-left: 2rem;
+}
+
+/* Badge/Tag styles */
+span.px-4.py-2 {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+span.px-4.py-2:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+html.dark span.px-4.py-2:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Links styling */
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+a:hover {
+    opacity: 0.8;
+}
+
+html.dark a {
+    color: #60a5fa;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4b5563;
+}
+
+/* Focus states for accessibility */
+a:focus,
+button:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+html.dark a:focus,
+html.dark button:focus {
+    outline: 2px solid #60a5fa;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    section {
+        padding: 3rem 1rem !important;
+    }
+
+    h1, h2, h3 {
+        font-size: calc(1rem + 2vw);
+        margin-bottom: 1.5rem;
+    }
+
+    .text-5xl {
+        font-size: 2.5rem;
+    }
+
+    .text-4xl {
+        font-size: 1.875rem;
+    }
+
+    /* Adjust spacing on mobile */
+    nav {
+        padding: 0.5rem 0;
+    }
+
+    .publication-item {
+        padding: 1rem;
+    }
+
+    /* Stack grid on mobile */
+    .grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    nav,
+    button,
+    a[target="_blank"]::after,
+    #dark-mode-btn,
+    #mobile-menu-btn {
+        display: none;
+    }
+
+    section {
+        page-break-inside: avoid;
+        box-shadow: none;
+    }
+
+    section:first-of-type {
+        page-break-after: auto;
+    }
+
+    body {
+        background-color: white !important;
+        color: black !important;
+    }
+
+    a {
+        color: #0066cc !important;
+        text-decoration: underline;
+    }
+
+    /* Remove dark backgrounds for print */
+    * {
+        background-color: white !important;
+        color: black !important;
+    }
+
+    /* Keep text visible */
+    h1, h2, h3, h4, h5, h6 {
+        color: black !important;
+    }
+
+    p {
+        color: black !important;
+    }
+
+    /* Keep borders */
+    .border-l-4 {
+        border-color: #333 !important;
+    }
+
+    /* Adjust margins for print */
+    section {
+        margin-bottom: 2rem;
+        page-break-inside: avoid;
+    }
+
+    h2 {
+        page-break-after: avoid;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Accessibility improvements */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Loading animation */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Fade animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Utility animations */
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+.animate-slide-in {
+    animation: slideInLeft 0.5s ease-in;
+}
+
+/* Error and success states */
+.error {
+    color: #dc2626;
+    border-color: #fca5a5;
+}
+
+.success {
+    color: #059669;
+    border-color: #a7f3d0;
+}

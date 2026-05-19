@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="연구자 웹 이력서 - 학력, 경력, 연구성과를 소개합니다">
+    <meta name="author" content="연구자 이름">
+    <meta property="og:title" content="연구자 이름 - 웹 이력서">
+    <meta property="og:description" content="연구자 웹 이력서 - 학력, 경력, 연구성과를 소개합니다">
+    <meta property="og:type" content="website">
+
+    <title>연구자 웹 이력서</title>
+
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-black text-white transition-colors duration-300">
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-black border-b border-gray-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#hero" class="text-2xl font-bold text-white hover:text-gray-300 transition">홍길동</a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-gray-400 hover:text-white transition">소개</a>
+                    <a href="#research" class="text-gray-400 hover:text-white transition">연구</a>
+                    <a href="#publications" class="text-gray-400 hover:text-white transition">논문</a>
+                    <a href="#experience" class="text-gray-400 hover:text-white transition">경력</a>
+                    <a href="#awards" class="text-gray-400 hover:text-white transition">수상</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition">연락처</a>
+                </div>
+
+                <!-- Dark Mode Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-4">
+                    <button id="dark-mode-btn" class="p-2 rounded-lg bg-gray-900 text-gray-400 hover:text-white hover:bg-gray-800 transition">
+                        <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                        </svg>
+                        <svg class="w-5 h-5 dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.536l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.121-10.607a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.464 7.464a1 1 0 000-1.414L4.757 5.343a1 1 0 00-1.414 1.414l.707.707a1 1 0 001.414 0zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-gray-900 text-gray-400 hover:text-white hover:bg-gray-800 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <a href="#about" class="block py-2 text-gray-400 hover:text-white transition">소개</a>
+                <a href="#research" class="block py-2 text-gray-400 hover:text-white transition">연구</a>
+                <a href="#publications" class="block py-2 text-gray-400 hover:text-white transition">논문</a>
+                <a href="#experience" class="block py-2 text-gray-400 hover:text-white transition">경력</a>
+                <a href="#awards" class="block py-2 text-gray-400 hover:text-white transition">수상</a>
+                <a href="#contact" class="block py-2 text-gray-400 hover:text-white transition">연락처</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center bg-black text-white border-b border-gray-800">
+        <div class="text-center max-w-4xl px-4">
+            <h1 class="text-5xl md:text-6xl font-bold mb-4">홍길동</h1>
+            <p class="text-xl md:text-2xl mb-2">조교수 (Assistant Professor)</p>
+            <p class="text-lg md:text-xl mb-6 opacity-90">컴퓨터과학과, OO 대학교</p>
+
+            <div class="flex flex-wrap gap-4 justify-center mt-8">
+                <a href="mailto:gildong@example.com" class="px-6 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-300 transition">
+                    이메일 보내기
+                </a>
+                <a href="https://github.com" target="_blank" class="px-6 py-3 border-2 border-gray-500 text-gray-400 font-semibold rounded-lg hover:border-white hover:text-white transition">
+                    GitHub
+                </a>
+                <a href="https://scholar.google.com" target="_blank" class="px-6 py-3 border-2 border-gray-500 text-gray-400 font-semibold rounded-lg hover:border-white hover:text-white transition">
+                    Google Scholar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-black border-b border-gray-800">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-8 text-white">소개</h2>
+            <div class="prose-lg max-w-none">
+                <p class="text-gray-300 leading-relaxed mb-4">
+                    저는 자연언어처리(NLP) 분야의 연구자로, 특히 다국어 모델과 한국어 언어 이해에 관심이 있습니다.
+                    OO 대학교에서 컴퓨터과학 박사학위를 취득했으며, 현재 컴퓨터과학과 조교수로 재직하고 있습니다.
+                </p>
+                <p class="text-gray-300 leading-relaxed">
+                    저의 연구는 저자원 언어의 자연언어처리, 전이학습, 그리고 언어 모델의 해석 가능성(Interpretability)에
+                    중점을 두고 있습니다. 국제 학술지 및 학회에서 여러 논문을 발표했으며, 다양한 연구 프로젝트에 참여하고 있습니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Interests Section -->
+    <section id="research" class="py-20 bg-black border-b border-gray-800">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-8 text-white">연구 관심사</h2>
+            <div class="flex flex-wrap gap-3">
+                <span class="px-4 py-2 bg-gray-900 text-gray-300 border border-gray-700 rounded-full font-medium hover:border-white hover:text-white transition">자연언어처리</span>
+                <span class="px-4 py-2 bg-gray-900 text-gray-300 border border-gray-700 rounded-full font-medium hover:border-white hover:text-white transition">기계학습</span>
+                <span class="px-4 py-2 bg-gray-900 text-gray-300 border border-gray-700 rounded-full font-medium hover:border-white hover:text-white transition">다국어 모델</span>
+                <span class="px-4 py-2 bg-gray-900 text-gray-300 border border-gray-700 rounded-full font-medium hover:border-white hover:text-white transition">한국어 이해</span>
+                <span class="px-4 py-2 bg-gray-900 text-gray-300 border border-gray-700 rounded-full font-medium hover:border-white hover:text-white transition">전이학습</span>
+                <span class="px-4 py-2 bg-gray-900 text-gray-300 border border-gray-700 rounded-full font-medium hover:border-white hover:text-white transition">모델 해석성</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 bg-black border-b border-gray-800">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-8 text-white">학력</h2>
+            <div class="space-y-8">
+                <div class="border-l-4 border-gray-600 pl-6">
+                    <h3 class="text-2xl font-semibold text-white">박사(Ph.D.), 컴퓨터과학</h3>
+                    <p class="text-lg text-gray-400">OO 대학교 대학원</p>
+                    <p class="text-gray-500">2019 - 2022</p>
+                    <p class="text-gray-300 mt-2">지도교수: 교수님 | 논문 제목: "..."</p>
+                </div>
+
+                <div class="border-l-4 border-gray-600 pl-6">
+                    <h3 class="text-2xl font-semibold text-white">석사(M.S.), 컴퓨터과학</h3>
+                    <p class="text-lg text-gray-400">OO 대학교 대학원</p>
+                    <p class="text-gray-500">2017 - 2019</p>
+                </div>
+
+                <div class="border-l-4 border-gray-600 pl-6">
+                    <h3 class="text-2xl font-semibold text-white">학사(B.S.), 컴퓨터과학</h3>
+                    <p class="text-lg text-gray-400">OO 대학교</p>
+                    <p class="text-gray-500">2013 - 2017</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications" class="py-20 bg-black border-b border-gray-800">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-8 text-white">발표 논문</h2>
+
+            <!-- Filter Buttons -->
+            <div class="mb-8 flex flex-wrap gap-2">
+                <button class="filter-btn px-4 py-2 rounded-lg bg-white text-black font-medium" data-year="all">
+                    전체
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-lg bg-gray-900 text-gray-400 border border-gray-700 font-medium hover:border-white hover:text-white transition" data-year="2024">
+                    2024
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-lg bg-gray-900 text-gray-400 border border-gray-700 font-medium hover:border-white hover:text-white transition" data-year="2023">
+                    2023
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-lg bg-gray-900 text-gray-400 border border-gray-700 font-medium hover:border-white hover:text-white transition" data-year="2022">
+                    2022
+                </button>
+            </div>
+
+            <!-- Publications List -->
+            <div id="publications-list" class="space-y-6">
+                <div class="publication-item border-l-4 border-gray-600 pl-6 py-4 bg-gray-950 rounded" data-year="2024">
+                    <h3 class="text-xl font-semibold text-white">
+                        <a href="#" class="hover:text-gray-300 transition">Multilingual NLP: Recent Advances and Challenges</a>
+                    </h3>
+                    <p class="text-gray-400 mt-1">Kim, J., Park, S., Hong, G. & Lee, M.</p>
+                    <p class="text-sm text-gray-500 mt-1"><em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 2024</p>
+                </div>
+
+                <div class="publication-item border-l-4 border-gray-600 pl-6 py-4 bg-gray-950 rounded" data-year="2023">
+                    <h3 class="text-xl font-semibold text-white">
+                        <a href="#" class="hover:text-gray-300 transition">Cross-lingual Transfer Learning for Low-resource Languages</a>
+                    </h3>
+                    <p class="text-gray-400 mt-1">Hong, G., Choi, H. & Song, Y.</p>
+                    <p class="text-sm text-gray-500 mt-1"><em>Proceedings of ACL 2023</em>, 2023</p>
+                </div>
+
+                <div class="publication-item border-l-4 border-gray-600 pl-6 py-4 bg-gray-950 rounded" data-year="2023">
+                    <h3 class="text-xl font-semibold text-white">
+                        <a href="#" class="hover:text-gray-300 transition">Interpretability in Neural Language Models</a>
+                    </h3>
+                    <p class="text-gray-400 mt-1">Lee, S., Hong, G. & Kim, D.</p>
+                    <p class="text-sm text-gray-500 mt-1"><em>EMNLP 2023</em>, 2023</p>
+                </div>
+
+                <div class="publication-item border-l-4 border-gray-600 pl-6 py-4 bg-gray-950 rounded" data-year="2022">
+                    <h3 class="text-xl font-semibold text-white">
+                        <a href="#" class="hover:text-gray-300 transition">Transfer Learning for Named Entity Recognition in Korean</a>
+                    </h3>
+                    <p class="text-gray-400 mt-1">Hong, G. & Park, K.</p>
+                    <p class="text-sm text-gray-500 mt-1"><em>ICLR 2022</em>, 2022</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-black border-b border-gray-800">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-8 text-white">경력</h2>
+            <div class="space-y-8">
+                <div class="border-l-4 border-gray-600 pl-6">
+                    <h3 class="text-2xl font-semibold text-white">조교수 (Assistant Professor)</h3>
+                    <p class="text-lg text-gray-400">OO 대학교 컴퓨터과학과</p>
+                    <p class="text-gray-500">2022 - 현재</p>
+                    <ul class="text-gray-300 mt-3 space-y-1">
+                        <li>• 자연언어처리 관련 학부 및 대학원 강의 (NLP 기초, 딥러닝)</li>
+                        <li>• 다국어 NLP 모델 연구 주도 (3개 프로젝트)</li>
+                        <li>• 학부 연구실 관리 (5명의 학생 지도)</li>
+                    </ul>
+                </div>
+
+                <div class="border-l-4 border-gray-600 pl-6">
+                    <h3 class="text-2xl font-semibold text-white">박사후연구원 (Postdoctoral Researcher)</h3>
+                    <p class="text-lg text-gray-400">OO AI 연구소</p>
+                    <p class="text-gray-500">2021 - 2022</p>
+                    <ul class="text-gray-300 mt-3 space-y-1">
+                        <li>• 저자원 언어 NLP 프로젝트 참여 (중국어, 베트남어)</li>
+                        <li>• 국제 학회 발표 (ACL, EMNLP) - 2편의 논문 발표</li>
+                    </ul>
+                </div>
+
+                <div class="border-l-4 border-gray-600 pl-6">
+                    <h3 class="text-2xl font-semibold text-white">인턴십 (AI Research Intern)</h3>
+                    <p class="text-lg text-gray-400">Google AI Research</p>
+                    <p class="text-gray-500">2020 - 2021 (3개월)</p>
+                    <ul class="text-gray-300 mt-3 space-y-1">
+                        <li>• 다국어 BERT 모델 성능 최적화 및 벤치마크</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section id="awards" class="py-20 bg-black border-b border-gray-800">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-8 text-white">수상 및 장학금</h2>
+            <div class="space-y-6">
+                <div class="flex items-start gap-4 p-4 bg-gray-950 rounded border border-gray-800">
+                    <span class="text-3xl">🏆</span>
+                    <div>
+                        <h3 class="text-xl font-semibold text-white">최우수 논문상</h3>
+                        <p class="text-gray-400">EMNLP 2023 Student Paper Award</p>
+                        <p class="text-sm text-gray-500">2023</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 bg-gray-950 rounded border border-gray-800">
+                    <span class="text-3xl">🎓</span>
+                    <div>
+                        <h3 class="text-xl font-semibold text-white">전문가 장학금</h3>
+                        <p class="text-gray-400">OO 대학교 대학원 우수 장학금 (3년 수상)</p>
+                        <p class="text-sm text-gray-500">2019-2022</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 bg-gray-950 rounded border border-gray-800">
+                    <span class="text-3xl">⭐</span>
+                    <div>
+                        <h3 class="text-xl font-semibold text-white">Best Student Paper Nomination</h3>
+                        <p class="text-gray-400">ACL 2023 - "Cross-lingual Transfer Learning"</p>
+                        <p class="text-sm text-gray-500">2023</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 bg-gray-950 rounded border border-gray-800">
+                    <span class="text-3xl">🎖️</span>
+                    <div>
+                        <h3 class="text-xl font-semibold text-white">한국언어정보학회 우수상</h3>
+                        <p class="text-gray-400">제32회 학술발표대회</p>
+                        <p class="text-sm text-gray-500">2022</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-black border-b border-gray-800">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-8 text-white">연락처</h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Contact Info -->
+                <div class="p-6 bg-gray-950 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold text-white mb-4">정보</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-gray-400 font-medium">이메일</p>
+                            <a href="mailto:gildong@university.edu" class="text-gray-300 hover:text-white transition">gildong@university.edu</a>
+                        </div>
+                        <div>
+                            <p class="text-gray-400 font-medium">소속</p>
+                            <p class="text-white">OO 대학교 컴퓨터과학과</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-400 font-medium">주소</p>
+                            <p class="text-white">서울시 강남구 테헤란로 123</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-400 font-medium">전화</p>
+                            <p class="text-white">+82-2-123-4567</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Links -->
+                <div class="p-6 bg-gray-950 rounded-lg border border-gray-800">
+                    <h3 class="text-xl font-semibold text-white mb-4">소셜 링크</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://github.com" target="_blank" class="px-4 py-2 bg-gray-900 border border-gray-700 text-gray-300 rounded-lg hover:border-white hover:text-white transition">
+                            GitHub
+                        </a>
+                        <a href="https://scholar.google.com" target="_blank" class="px-4 py-2 bg-gray-900 border border-gray-700 text-gray-300 rounded-lg hover:border-white hover:text-white transition">
+                            Google Scholar
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="px-4 py-2 bg-gray-900 border border-gray-700 text-gray-300 rounded-lg hover:border-white hover:text-white transition">
+                            LinkedIn
+                        </a>
+                        <a href="https://orcid.org" target="_blank" class="px-4 py-2 bg-gray-900 border border-gray-700 text-gray-300 rounded-lg hover:border-white hover:text-white transition">
+                            ORCID
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-black text-gray-500 text-center border-t border-gray-800">
+        <p>&copy; 2024 홍길동. All rights reserved. | <a href="#hero" class="text-gray-400 hover:text-white transition">Back to Top</a></p>
+    </footer>
+
+    <!-- Custom Scripts -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
